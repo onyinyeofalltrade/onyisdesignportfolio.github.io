@@ -1,1 +1,148 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avante Garde — Onyinyechi Noko</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#F5F0E5;
+  color:#20201D;
+  font-family:Arial,Helvetica,sans-serif;
+  padding:30px 6%;
+}
+.back{
+  display:inline-block;
+  margin-bottom:45px;
+  font-size:12px;
+  font-weight:bold;
+  color:#20201D;
+  text-decoration:none;
+}
+h1{
+  font-size:clamp(55px,10vw,100px);
+  letter-spacing:-.09em;
+  line-height:.9;
+}
+.intro{
+  margin:20px 0 45px;
+  line-height:1.7;
+  max-width:500px;
+  color:#68645c;
+}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.artwork{
+  display:block;
+  background:#e8e1d5;
+  overflow:hidden;
+  text-decoration:none;
+  color:#20201D;
+}
+.artwork img{
+  width:100%;
+  height:350px;
+  object-fit:contain;
+  display:block;
+  transition:transform .4s;
+}
+.artwork:hover img{transform:scale(1.035)}
+.artwork p{
+  padding:13px;
+  font-size:12px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.status{
+  margin:25px 0;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  margin-top:60px;
+  padding:25px 0;
+  border-top:1px solid #ccc;
+  font-size:11px;
+}
+@media(max-width:600px){
+  .gallery{grid-template-columns:1fr}
+  .artwork img{height:320px}
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="../index.html">← BACK TO MAIN PORTFOLIO</a>
+
+<h1>AVANTE<br>GARDE.</h1>
+
+<p class="intro">
+A collection of visual explorations, event graphics
+and creative designs by Onyinyechi Noko.
+Explore the work below.
+</p>
+
+<p class="status" id="status">Loading the collection...</p>
+
+<div class="gallery" id="gallery"></div>
+
+<footer>ONYINYECHI NOKO® · VISUAL DESIGNER</footer>
+
+<script>
+const gallery = document.getElementById("gallery");
+const status = document.getElementById("status");
+
+const api = "https://api.github.com/repos/onyinyeofalltrade/onyisdesignportfolio.github.io/contents/Avante%20Garde";
+
+fetch(api)
+  .then(response => {
+    if (!response.ok) throw new Error("Could not load the folder.");
+    return response.json();
+  })
+  .then(files => {
+    const images = files.filter(file =>
+      file.type === "file" &&
+      /\.(png|jpe?g|webp|gif)$/i.test(file.name)
+    );
+
+    if (!images.length) {
+      status.textContent = "No image files were found in this folder.";
+      return;
+    }
+
+    status.textContent = images.length + " artworks in this collection.";
+
+    images.forEach(file => {
+      const link = document.createElement("a");
+      link.className = "artwork";
+      link.href = file.download_url;
+      link.target = "_blank";
+
+      const img = document.createElement("img");
+      img.src = file.download_url;
+      img.alt = file.name;
+      img.loading = "lazy";
+
+      const caption = document.createElement("p");
+      caption.textContent = file.name;
+
+      link.appendChild(img);
+      link.appendChild(caption);
+      gallery.appendChild(link);
+    });
+  })
+  .catch(() => {
+    status.textContent =
+      "The collection could not load. Please check that the repository is public and try again.";
+  });
+</script>
+
+</body>
+</html>
