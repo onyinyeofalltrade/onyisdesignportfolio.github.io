@@ -1,31 +1,471 @@
 
-<article class="project reveal">
-  <a href="./Avante%20Garde/index.html">
-    <div class="project-image">
-      <img
-        src="./Avante%20Garde/Avant%20gospel%20event%20poster%20design.png"
-        alt="Avante Garde gospel event poster"
-        loading="lazy"
-      >
-      <span class="open-label">EXPLORE PROJECT ↗</span>
-    </div>
-  </a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onyinyechi Noko® — Visual Designer</title>
+<meta name="description" content="Welcome to the good stuff. The creative portfolio of Onyinyechi Noko, Visual Designer.">
 
-  <div class="project-info">
+<style>
+:root {
+  --paper:#F5F0E5;
+  --ink:#20201D;
+  --lime:#D5F04B;
+  --red:#FF604A;
+  --blue:#6878F5;
+  --pink:#F3B7CE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;max-width:100%}
+
+header{
+  padding:20px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #d7d0c3;
+  position:relative;
+  z-index:5;
+}
+.logo{font-size:15px;font-weight:900;letter-spacing:-.7px}
+nav{display:flex;gap:24px;font-size:11px;font-weight:bold}
+nav a:hover{color:var(--red)}
+
+.hero{
+  min-height:570px;
+  padding:90px 7% 75px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+}
+.eyebrow{
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(55px,11vw,130px);
+  line-height:.85;
+  letter-spacing:-.09em;
+  position:relative;
+  z-index:2;
+}
+.hero h1 .red{color:var(--red)}
+.hero-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-top:38px;
+  position:relative;
+  z-index:2;
+}
+.hero-bottom p{
+  max-width:440px;
+  font-size:14px;
+  line-height:1.8;
+}
+.pill{
+  background:var(--ink);
+  color:white;
+  display:inline-block;
+  padding:15px 22px;
+  font-size:11px;
+  font-weight:bold;
+  transition:.2s;
+}
+.pill:hover{background:var(--red);color:var(--ink)}
+
+.star{
+  position:absolute;
+  color:var(--red);
+  font-size:90px;
+  animation:spin 16s linear infinite;
+  right:12%;
+  top:14%;
+}
+.orbit{
+  width:115px;height:115px;
+  border:2px solid var(--blue);
+  border-radius:50%;
+  position:absolute;
+  right:9%;
+  bottom:12%;
+  animation:float 4s ease-in-out infinite;
+}
+.orbit:after{
+  content:"";
+  position:absolute;
+  width:27px;height:27px;
+  background:var(--lime);
+  border-radius:50%;
+  top:10px;left:-10px;
+}
+.blob{
+  width:65px;height:65px;
+  background:var(--pink);
+  border-radius:50% 50% 15% 50%;
+  position:absolute;
+  right:27%;top:35%;
+  animation:float 5s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-17px) rotate(12deg)}
+}
+
+.marquee{
+  background:var(--lime);
+  overflow:hidden;
+  padding:15px 0;
+  white-space:nowrap;
+}
+.marquee-track{
+  display:inline-flex;
+  animation:scroll 24s linear infinite;
+  font-size:17px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.marquee-track span{padding-right:35px}
+@keyframes scroll{
+  to{transform:translateX(-50%)}
+}
+
+.section{padding:85px 7%}
+.section-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:35px;
+}
+.section-top h2{
+  font-size:clamp(38px,7vw,75px);
+  line-height:.95;
+  letter-spacing:-.07em;
+}
+.section-top p{
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:35px 22px;
+}
+.project{min-width:0}
+.project-image{
+  height:360px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.project-image img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s;
+}
+.project:hover .project-image img{transform:scale(1.045)}
+.project-image .open-label{
+  position:absolute;
+  right:13px;bottom:13px;
+  background:var(--paper);
+  padding:11px 15px;
+  font-size:10px;
+  font-weight:bold;
+}
+.project-info{
+  display:flex;
+  justify-content:space-between;
+  padding-top:15px;
+  gap:12px;
+}
+.project-info h3{
+  font-size:19px;
+  letter-spacing:-.5px;
+}
+.project-info p{
+  color:#77736a;
+  font-size:11px;
+  margin-top:5px;
+}
+.project-no{font-size:11px;font-weight:bold}
+
+.cover{
+  width:100%;height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:transform .5s;
+  padding:25px;
+}
+.project:hover .cover{transform:scale(1.04)}
+.cover small{font-size:10px;letter-spacing:3px;font-weight:bold}
+.cover strong{
+  font-size:clamp(45px,8vw,90px);
+  line-height:.88;
+  letter-spacing:-.09em;
+}
+.cover .decor{
+  font-size:55px;
+  margin-bottom:15px;
+}
+.lemon-cover{background:var(--lime)}
+.gogirl-cover{background:var(--pink);color:#51263D}
+.loop-cover{background:#252B36;color:white}
+.avante-cover{background:#C6B8A2}
+.more-cover{background:var(--blue);color:white}
+
+.feature{
+  background:var(--red);
+  padding:75px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.feature .eyebrow{position:relative;z-index:1}
+.feature h2{
+  font-size:clamp(48px,9vw,105px);
+  line-height:.88;
+  letter-spacing:-.09em;
+  position:relative;
+  z-index:1;
+}
+.feature .decoration{
+  position:absolute;
+  right:8%;
+  top:12%;
+  font-size:130px;
+  animation:spin 25s linear infinite;
+}
+.feature p{
+  margin-top:25px;
+  max-width:440px;
+  font-size:14px;
+  line-height:1.8;
+  position:relative;
+  z-index:1;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+}
+.about-grid h2{
+  font-size:clamp(45px,8vw,85px);
+  letter-spacing:-.08em;
+  line-height:.9;
+}
+.about-grid p{
+  font-size:14px;
+  color:#68645c;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+.skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:22px;
+}
+.skills span{
+  border:1px solid #bdb6a9;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:bold;
+}
+
+.contact{
+  background:var(--ink);
+  color:var(--paper);
+  padding:85px 7%;
+  position:relative;
+  overflow:hidden;
+}
+.contact h2{
+  font-size:clamp(48px,9vw,105px);
+  letter-spacing:-.08em;
+  line-height:.9;
+}
+.contact h2 span{color:var(--lime)}
+.contact p{
+  color:#c7c3b9;
+  margin-top:22px;
+  font-size:14px;
+}
+.contact a{
+  display:inline-block;
+  margin-top:28px;
+  background:var(--lime);
+  color:var(--ink);
+  padding:16px 23px;
+  font-size:12px;
+  font-weight:bold;
+  transition:.2s;
+}
+.contact a:hover{background:var(--red)}
+.contact-star{
+  position:absolute;
+  right:10%;
+  bottom:10%;
+  font-size:100px;
+  color:var(--pink);
+  animation:spin 20s linear infinite;
+}
+
+footer{
+  padding:25px 7%;
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#777;
+  gap:15px;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:650px){
+  header{padding:18px 5%}
+  nav{gap:12px;font-size:10px}
+  .hero{min-height:510px;padding:85px 6% 60px}
+  .hero h1{font-size:clamp(52px,12vw,78px)}
+  .hero-bottom{flex-direction:column;align-items:start}
+  .star{font-size:65px;right:8%;top:12%}
+  .orbit{width:75px;height:75px;right:8%}
+  .blob{width:40px;height:40px;right:22%}
+  .section{padding:60px 6%}
+  .section-top{align-items:start;flex-direction:column}
+  .project-grid{grid-template-columns:1fr;gap:28px}
+  .project-image{height:330px}
+  .feature{padding:60px 6%}
+  .feature .decoration{font-size:75px}
+  .about-grid{grid-template-columns:1fr;gap:25px}
+  .contact{padding:65px 6%}
+  .contact-star{font-size:65px}
+  footer{padding:20px 6%;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">ONYINYECHI NOKO®</a>
+  <nav>
+    <a href="#work">WORK</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="star">✳</div>
+  <div class="orbit"></div>
+  <div class="blob"></div>
+
+  <div class="eyebrow">VISUAL DESIGNER · CREATIVE THINKER · IDEA PERSON</div>
+  <h1>WELCOME TO<br>THE GOOD<br>STUFF<span class="red">.</span></h1>
+
+  <div class="hero-bottom">
+    <p>
+      I'm Onyinyechi Noko. I make visuals, build identities
+      and turn interesting ideas into things worth looking at.
+      A little colour, a little chaos, a lot of intention.
+    </p>
+    <a class="pill" href="#work">COME SEE THE WORK ↘</a>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>GOOD IDEAS. GOOD DESIGN. GOOD STUFF. ✳</span>
+    <span>GOOD IDEAS. GOOD DESIGN. GOOD STUFF. ✳</span>
+    <span>GOOD IDEAS. GOOD DESIGN. GOOD STUFF. ✳</span>
+    <span>GOOD IDEAS. GOOD DESIGN. GOOD STUFF. ✳</span>
+  </div>
+</div>
+
+<section class="section" id="work">
+  <div class="section-top">
     <div>
-      <h3>Avante Garde</h3>
-      <p>Event graphics · Visual communication</p>
+      <p class="eyebrow">01 / THE CREATIVE ARCHIVE</p>
+      <h2>Selected<br>good stuff.</h2>
     </div>
-    <span class="project-no">01</span>
+    <p>MADE WITH INTENTION ↘</p>
   </div>
 
-  <p style="margin-top:8px;font-size:11px">
-    <a href="./Avante%20Garde/index.html">
-      EXPLORE THE COLLECTION ↗
-    </a>
-  </p>
-</article>
-ect-info">
+  <div class="project-grid">
+
+    <!-- PROJECT 01: AVANTE GARDE -->
+    <article class="project reveal">
+      <a href="./Avante%20Garde/index.html">
+        <div class="project-image">
+          <img
+            src="./Avante%20Garde/Avant%20gospel%20event%20poster%20design.png"
+            alt="Avante Garde gospel event poster"
+            loading="lazy"
+          >
+          <span class="open-label">EXPLORE PROJECT ↗</span>
+        </div>
+      </a>
+
+      <div class="project-info">
+        <div>
+          <h3>Avante Garde</h3>
+          <p>Event graphics · Visual communication</p>
+        </div>
+        <span class="project-no">01</span>
+      </div>
+
+      <p style="margin-top:8px;font-size:11px">
+        <a href="./Avante%20Garde/index.html">
+          EXPLORE THE COLLECTION ↗
+        </a>
+      </p>
+    </article>
+
+    <!-- PROJECT 02: ELEBURIKE -->
+    <article class="project reveal">
+      <a href="ELEBURUIKE%20(2).png" target="_blank">
+        <div class="project-image">
+          <img src="ELEBURUIKE%20(2).png"
+               alt="Eleburui­ke graphic design" loading="lazy">
+          <span class="open-label">OPEN ARTWORK ↗</span>
+        </div>
+      </a>
+      <div class="project-info">
         <div>
           <h3>Eleburui­ke</h3>
           <p>Graphic design</p>
@@ -34,6 +474,7 @@ ect-info">
       </div>
     </article>
 
+    <!-- PROJECT 03: LEMONAID -->
     <article class="project reveal">
       <a href="LemonAid.html">
         <div class="project-image">
@@ -55,6 +496,7 @@ ect-info">
       </div>
     </article>
 
+    <!-- PROJECT 04: GOGIRL VELOCITY -->
     <article class="project reveal">
       <a href="GoGirl%20%E2%80%94%20Velocity%20Campaign.html">
         <div class="project-image">
@@ -76,6 +518,7 @@ ect-info">
       </div>
     </article>
 
+    <!-- PROJECT 05: LOOP -->
     <article class="project reveal">
       <a href="LOOP-Campaign-Experience%20(1).html">
         <div class="project-image">
@@ -97,6 +540,7 @@ ect-info">
       </div>
     </article>
 
+    <!-- PROJECT 06: GOGIRL FURTHER EXPLORATIONS -->
     <article class="project reveal">
       <a href="GoGirl_Page_11_Full.html">
         <div class="project-image">
