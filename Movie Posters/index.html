@@ -154,7 +154,7 @@ footer {
 
 <script>
 const owner = "onyinyeofalltrade";
-const repository = "onyisdesignportfolio.github.io";
+const repo = "onyisdesignportfolio.github.io";
 const folder = "Movie Posters";
 
 async function loadPosters() {
@@ -164,66 +164,51 @@ async function loadPosters() {
 
     try {
         const apiURL =
-          `https://api.github.com/repos/${owner}/${repository}/contents/${encodeURIComponent(folder)}?ref=main`;
+          `https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(folder)}?ref=main`;
 
-        const response = await fetch(apiURL, {
-            headers: {
-                "Accept": "application/vnd.github+json"
-            }
-        });
+        const response = await fetch(apiURL);
 
         if (!response.ok) {
-            throw new Error(`GitHub returned error ${response.status}`);
+            throw new Error("GitHub error: " + response.status);
         }
 
         const files = await response.json();
 
-        const posters = files
-            .filter(file =>
-                file.type === "file" &&
-                /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-            )
-            .sort((a, b) => a.name.localeCompare(b.name));
+        const posters = files.filter(file =>
+            file.type === "file" &&
+            /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+        );
 
         gallery.innerHTML = "";
 
-        if (posters.length === 0) {
-            count.textContent = "0 POSTERS";
-            status.textContent =
-                "No image files were found in the Movie Posters folder.";
-            return;
-        }
-
-        posters.forEach((poster, index) => {
+        posters.forEach((file, index) => {
             const card = document.createElement("div");
             card.className = "poster";
 
-            const image = document.createElement("img");
-            image.src = poster.download_url;
-            image.alt = `Movie poster ${index + 1}`;
-            image.loading = "lazy";
+            const img = document.createElement("img");
 
-            card.appendChild(image);
+            img.src =
+              `https://raw.githubusercontent.com/${owner}/${repo}/main/${encodeURIComponent(folder)}/${encodeURIComponent(file.name)}`;
+
+            img.alt = "Movie poster " + (index + 1);
+            img.loading = "lazy";
+
+            card.appendChild(img);
             gallery.appendChild(card);
         });
 
-        count.textContent =
-            `${posters.length} POSTER${posters.length === 1 ? "" : "S"}`;
-
-        status.textContent = "";
+        count.textContent = posters.length + " POSTERS";
+        status.textContent = posters.length
+            ? ""
+            : "No poster images were found.";
 
     } catch (error) {
-        count.textContent = "COLLECTION";
-        status.textContent =
-            "Unable to load posters. Please refresh the page. " +
-            error.message;
-
-        console.error(error);
+        count.textContent = "ERROR";
+        status.textContent = error.message;
     }
 }
 
 loadPosters();
 </script>
-
 </body>
 </html>
